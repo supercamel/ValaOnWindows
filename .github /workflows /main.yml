@@ -1,0 +1,50 @@
+---
+name: Make
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  make:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: msys2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: mingw64
+          update: true
+          install: 
+            - mingw-w64-x86_64-gcc
+            - mingw-w64-x86_64-pkg-config
+            - mingw-w64-x86_64-vala
+            - mingw-w64-x86_64-vala
+            - mingw-w64-x86_64-toolchain
+            - mingw-w64-x86_64-meson
+            - mingw-w64-x86_64-gtk3
+            - mingw-w64-x86_64-nsis
+            - mingw-w64-x86_64-gobject-introspection
+      - name: Build on Windows
+        run: |
+          if pushd 'vala_hello'; then
+            meson setup --buildtype release builddir
+            ninja -C builddir
+            popd
+          fi
+          if pushd 'gtk_app'; then
+            meson setup --buildtype release builddir
+            ninja -C builddir
+            popd
+          fi
