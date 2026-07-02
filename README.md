@@ -188,9 +188,9 @@ meson compile -C builddir
 
 Remove `win_subsystem: 'windows'` while debugging if you want a console window for `print()` output.
 
-## Use VS Code without a custom shell
+## Using VS Code
 
-With Ooblerg on `PATH`, VS Code can use its normal PowerShell or `cmd.exe` terminal. You do not need an MSYS2 terminal profile.
+With Ooblerg on `PATH`, VS Code can use its normal PowerShell or `cmd.exe` terminal. 
 
 A minimal `.vscode/tasks.json`:
 
