@@ -1,11 +1,10 @@
-project('app', 'vala')
+project('vala-hello', ['c', 'vala'], version: '0.1.0')
 
-dependencies = [
-  dependency('glib-2.0'),
-  dependency('gobject-2.0'),
-  meson.get_compiler('c').find_library('m', required: false)
-]
+glib_dep = dependency('glib-2.0')
 
-sources = files('main.vala')
-
-executable('app', sources, dependencies: dependencies)
+executable(
+  'vala-hello',
+  'main.vala',
+  dependencies: [glib_dep],
+  install: true,
+)

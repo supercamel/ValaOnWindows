@@ -1,0 +1,16 @@
+# Meson build directories
+build/
+builddir/
+*/build/
+*/builddir/
+*/build-*/
+
+# sqgipkg release outputs
+dist/
+dist-*/
+*/dist/
+*/dist-*/
+
+# Local packaged artifacts
+*.AppImage
+*-Setup.exe

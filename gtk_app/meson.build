@@ -1,14 +1,11 @@
-project('app', 'vala')
-dependencies = [
-    dependency('glib-2.0'),
-    dependency('gobject-2.0'),
-    dependency('gtk+-3.0'),
-    meson.get_compiler('c').find_library('m', required: false)
-    ]
+project('vala-gtk4-demo', ['c', 'vala'], version: '0.1.0')
 
-sources = files(
-  'main.vala'
-  )
+gtk4_dep = dependency('gtk4')
 
-executable('app', sources, dependencies: dependencies, gui_app: true)
-
+executable(
+  'vala-gtk4-demo',
+  'main.vala',
+  dependencies: [gtk4_dep],
+  win_subsystem: 'windows',
+  install: true,
+)

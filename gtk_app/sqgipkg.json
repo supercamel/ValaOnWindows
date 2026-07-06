@@ -1,0 +1,100 @@
+{
+  "name": "ValaGtk4Demo",
+  "app_id": "org.example.ValaGtk4Demo",
+  "icon": "share/org.example.ValaGtk4Demo.svg",
+  "desktop_terminal": false,
+  "desktop_categories": [
+    "Development",
+    "GTK"
+  ],
+  "entry": {
+    "type": "native",
+    "linux": "build-linux-x86_64/vala-gtk4-demo",
+    "windows": "build-windows-x86_64/vala-gtk4-demo.exe"
+  },
+  "linux": {
+    "deb": {
+      "suite": "noble"
+    },
+    "arches": [
+      {
+        "arch": "x86_64",
+        "build_dir": "build-linux-x86_64",
+        "entry_linux": "build-linux-x86_64/vala-gtk4-demo",
+        "deb": {
+          "download": true,
+          "packages": [
+            "libgtk-4-dev",
+            "gir1.2-gtk-4.0",
+            "libglib2.0-dev",
+            "gobject-introspection"
+          ]
+        },
+        "native_projects": [
+          {
+            "name": "vala-gtk4-demo",
+            "dir": ".",
+            "build": [
+              "meson setup \"$SQGI_LINUX_BUILD_DIR\" --wipe --prefix /usr --buildtype=release ${SQGI_LINUX_MESON_CROSS_FILE:+--cross-file \"$SQGI_LINUX_MESON_CROSS_FILE\"} || meson setup \"$SQGI_LINUX_BUILD_DIR\" --prefix /usr --buildtype=release ${SQGI_LINUX_MESON_CROSS_FILE:+--cross-file \"$SQGI_LINUX_MESON_CROSS_FILE\"}",
+              "meson compile -C \"$SQGI_LINUX_BUILD_DIR\""
+            ]
+          }
+        ]
+      },
+      {
+        "arch": "aarch64",
+        "build_dir": "build-linux-aarch64",
+        "entry_linux": "build-linux-aarch64/vala-gtk4-demo",
+        "deb": {
+          "download": true,
+          "packages": [
+            "libgtk-4-dev",
+            "gir1.2-gtk-4.0",
+            "libglib2.0-dev",
+            "gobject-introspection"
+          ]
+        },
+        "native_projects": [
+          {
+            "name": "vala-gtk4-demo",
+            "dir": ".",
+            "build": [
+              "meson setup \"$SQGI_LINUX_BUILD_DIR\" --wipe --prefix /usr --buildtype=release ${SQGI_LINUX_MESON_CROSS_FILE:+--cross-file \"$SQGI_LINUX_MESON_CROSS_FILE\"} || meson setup \"$SQGI_LINUX_BUILD_DIR\" --prefix /usr --buildtype=release ${SQGI_LINUX_MESON_CROSS_FILE:+--cross-file \"$SQGI_LINUX_MESON_CROSS_FILE\"}",
+              "meson compile -C \"$SQGI_LINUX_BUILD_DIR\""
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "windows": {
+    "msys2_prefix": "mingw64",
+    "gdk_backend": "win32",
+    "build_dir": "build-windows-x86_64",
+    "packages": [
+      "mingw-w64-x86_64-gtk4"
+    ],
+    "files": [
+      "share/org.example.ValaGtk4Demo.svg=share/icons/hicolor/scalable/apps/org.example.ValaGtk4Demo.svg"
+    ],
+    "native_projects": [
+      {
+        "name": "vala-gtk4-demo",
+        "dir": ".",
+        "build": [
+          "meson setup \"$SQGI_WINDOWS_BUILD_DIR\" --wipe --prefix \"$SQGI_WINDOWS_PREFIX\" --buildtype=release --cross-file \"$SQGI_MESON_CROSS_FILE\" || meson setup \"$SQGI_WINDOWS_BUILD_DIR\" --prefix \"$SQGI_WINDOWS_PREFIX\" --buildtype=release --cross-file \"$SQGI_MESON_CROSS_FILE\"",
+          "meson compile -C \"$SQGI_WINDOWS_BUILD_DIR\""
+        ]
+      }
+    ],
+    "nsis_options": {
+      "installer_name": "ValaGtk4Demo-Setup.exe",
+      "install_dir": "$LOCALAPPDATA\\ValaGtk4Demo",
+      "desktop_shortcut": true,
+      "start_menu_shortcut": true,
+      "start_menu_folder": "Vala GTK 4 Demo",
+      "request_execution_level": "user",
+      "icon": "share/icon.ico"
+    }
+  }
+}

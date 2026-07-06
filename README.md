@@ -188,7 +188,7 @@ meson compile -C builddir
 
 Remove `win_subsystem: 'windows'` while debugging if you want a console window for `print()` output.
 
-## Using VS Code
+## Use VS Code without a custom shell
 
 With Ooblerg on `PATH`, VS Code can use its normal PowerShell or `cmd.exe` terminal. 
 
@@ -290,7 +290,9 @@ Use these references:
 
 ### What to add to your repo
 
-A Vala/GTK project usually needs two packaging files.
+A Vala/GTK project usually needs two packaging files. For a one-app repository,
+put `sqgipkg.json` at the project root. In this repository, the packageable app
+lives in `gtk_app/`, so its manifest is `gtk_app/sqgipkg.json`.
 
 First, add `sqgipkg.json`. Use the Verminal manifest as the shape to copy and adapt. It should describe:
 
@@ -305,7 +307,8 @@ First, add `sqgipkg.json`. Use the Verminal manifest as the shape to copy and ad
 - Meson/Ninja build steps for each target;
 - optional NSIS installer metadata such as installer name, install directory, shortcuts, and execution level.
 
-Second, add `.github/workflows/release.yml`. Use the Verminal workflow as the copy-and-adapt example. The workflow should:
+Second, add `.github/workflows/release.yml`. Use this repository's workflow or
+the Verminal workflow as the copy-and-adapt example. The workflow should:
 
 - run on `ubuntu-24.04`;
 - check out your application;
@@ -395,10 +398,19 @@ Add `C:\msys64\mingw64\bin` to `PATH` only for MSYS2-based projects, and avoid m
 
 ## Existing examples in this repo
 
-- `vala_hello/` is a small console example.
-- `gtk_app/` is a GTK example using the older GTK 3 API and a manual deployment script.
+- `vala_hello/` is the small console app from the README.
+- `gtk_app/` is the GTK 4 app from the README and includes `gtk_app/sqgipkg.json`
+  for release packaging.
+- `.github/workflows/release.yml` packages `gtk_app/` on `ubuntu-24.04` with
+  `sqgipkg`, producing Linux AppImages and a Windows NSIS installer.
+- `.github/workflows/main.yml` builds the examples with MSYS2 as an alternative
+  environment check.
 
-The old `deploy.sh` scripts show how manual DLL copying and NSIS generation works in an MSYS2-style environment. For new projects, prefer `sqgipkg` in CI for release packaging because it understands target sysroots, generated launchers, GTK/GI runtime data, AppImage output, and NSIS output.
+The old manual deployment scripts are preserved under
+`legacy-msys2-manual-deploy/` as historical references. For new projects,
+prefer `sqgipkg` in CI for release packaging because it understands target
+sysroots, generated launchers, GTK/GI runtime data, AppImage output, and NSIS
+output.
 
 ## Troubleshooting
 
@@ -440,13 +452,17 @@ Remove that while debugging if you need console output.
 
 ### CI works for Linux but not Windows
 
-Add a temporary workflow step before the NSIS step that builds the Windows directory target and uploads it as an artifact. That makes it easier to inspect the staged `.exe`, DLLs, icons, launchers, and runtime data before debugging installer generation.
+Add a temporary workflow step before the NSIS step that runs `sqgipkg --target
+win-dir` and uploads that directory as an artifact. That makes it easier to
+inspect the staged `.exe`, DLLs, icons, launchers, and runtime data before
+debugging installer generation.
 
 Once the staged directory is correct, switch the workflow back to the normal Windows installer target.
 
 ### CI output names do not match the README
 
-`sqgipkg` names output files from `name` in `sqgipkg.json`. If you change:
+`sqgipkg` names output files from `name` in `gtk_app/sqgipkg.json`. If you
+change:
 
 ```text
 "name": "ValaGtk4Demo"
